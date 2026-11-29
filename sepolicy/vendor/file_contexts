@@ -43,3 +43,4 @@
 
 # UFS bsg nodes for qseecomd
 /dev/0:0:0:[0-35]                                                  u:object_r:vendor_ufs_lun_bsg_device:s0
+/dev/aw882xx_smartpa                                                u:object_r:nt_audio_aw_device:s0
