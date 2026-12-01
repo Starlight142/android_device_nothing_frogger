@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Evolution X maintainer info -->
+    <string name="build_maintainer_summary" translatable="false">SushuCat</string>
+    <string name="build_maintainer_donate_url" translatable="false"></string>
+</resources>
