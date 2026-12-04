@@ -141,6 +141,16 @@ PRODUCT_PACKAGES += \
     ParanoidGlyphPhone4a \
     GlyphAdapter
 
+# Nothing Camera (NTCamera) - extracted from stock firmware
+# Enable with TARGET_BUILD_NTCAMERA=true (requires proprietary NTCamera.apk in vendor)
+ifeq ($(TARGET_BUILD_NTCAMERA),true)
+PRODUCT_PACKAGES += \
+    NTCamera
+
+# Disable Aperture when NTCamera is present
+PRODUCT_PACKAGES := $(filter-out Aperture,$(PRODUCT_PACKAGES))
+endif
+
 # Display
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display_id_frogger.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630947107087237506.xml
