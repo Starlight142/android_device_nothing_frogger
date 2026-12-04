@@ -601,8 +601,10 @@ function configure_zram_parameters() {
     fi
 
     # use MB avoid 32 bit overflow
-    if [ $zRamSizeMB -gt 4096 ]; then
-        let zRamSizeMB=4096
+    # 12 GB frogger: 6 GB zram with a 2 GB writeback backing device (stock C5.0
+    # init.kernel.post_boot-memory.sh caps at 6144 MB).
+    if [ $zRamSizeMB -gt 6144 ]; then
+        let zRamSizeMB=6144
     fi
 
     echo lz4 > /sys/block/zram0/comp_algorithm

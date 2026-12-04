@@ -136,7 +136,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     DeviceExtras
 
-PRODUCT_PACKAGES +=\
+# Glyph
+PRODUCT_PACKAGES += \
     ParanoidGlyphPhone4a \
     GlyphAdapter
 
@@ -496,6 +497,15 @@ PRODUCT_PACKAGES += \
 # Verified Boot
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml
+
+# Play Integrity Tier A: appcompat overrides so apps read locked/green boot state
+# No root, no keybox — only property overrides
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.appcompat_override.ro.boot.flash.locked=1 \
+    ro.appcompat_override.ro.boot.verifiedbootstate=green \
+    ro.appcompat_override.ro.boot.warranty_bit=0 \
+    ro.appcompat_override.ro.boot.veritymode=enforcing \
+    ro.appcompat_override.ro.boot.secureboot.lockstate=locked
 
 # Vibrator
 PRODUCT_PACKAGES += \
